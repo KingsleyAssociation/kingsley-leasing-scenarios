@@ -10,7 +10,7 @@
 :root{
   --bg:#F4F6F9; --surface:#FFFFFF; --ink:#1C2633; --muted:#5B6878; --line:#DCE1E8; --soft:#EBEFF4;
   --we:#C9D3E0; --weInk:#2E3A4A; --rent:#2E9A6B; --rentInk:#FFFFFF;
-  --A:#6B7A8F; --B:#1F7A6E; --C:#2D5FA6; --D:#B07519;
+  --A:#6B7A8F; --B:#1F7A6E; --C:#2D5FA6; --D:#B07519; --E:#754993; --F:#216785;
   --pos:#1F7A6E; --neg:#B23B3B; --warn:#B07519;
   color-scheme:light;
   box-sizing:border-box;
@@ -20,14 +20,14 @@
   :root:not([data-theme="light"]){
     --bg:#12171E; --surface:#1A212A; --ink:#E6EBF1; --muted:#9AA6B4; --line:#2C3642; --soft:#232C37;
     --we:#3A4656; --weInk:#E1E7EE; --rent:#2F9E70; --rentInk:#FFFFFF;
-    --A:#8C9AAE; --B:#3FAE9E; --C:#6A97DC; --D:#D99A3A; --pos:#4BC0A8; --neg:#E07070; --warn:#D99A3A;
+    --A:#8C9AAE; --B:#3FAE9E; --C:#6A97DC; --D:#D99A3A; --E:#B588D2; --F:#73BCD9; --pos:#4BC0A8; --neg:#E07070; --warn:#D99A3A;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --bg:#12171E; --surface:#1A212A; --ink:#E6EBF1; --muted:#9AA6B4; --line:#2C3642; --soft:#232C37;
   --we:#3A4656; --weInk:#E1E7EE; --rent:#2F9E70; --rentInk:#FFFFFF;
-  --A:#8C9AAE; --B:#3FAE9E; --C:#6A97DC; --D:#D99A3A; --pos:#4BC0A8; --neg:#E07070; --warn:#D99A3A;
+  --A:#8C9AAE; --B:#3FAE9E; --C:#6A97DC; --D:#D99A3A; --E:#B588D2; --F:#73BCD9; --pos:#4BC0A8; --neg:#E07070; --warn:#D99A3A;
   color-scheme:dark;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -49,7 +49,7 @@ section{margin-top:34px}
 .model-link{display:inline-block;margin-top:12px;color:var(--C);text-underline-offset:3px}
 
 /* scenario buttons */
-.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 @media (max-width:640px){.pick{grid-template-columns:repeat(2,1fr)}}
 .pick button{font:inherit;text-align:left;border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:12px 14px;cursor:pointer;min-height:84px}
 .pick button .l{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;color:#fff;font-weight:800;margin-bottom:6px}
@@ -145,6 +145,7 @@ tr.total td{font-weight:800}
 .pos{color:var(--pos)}.neg{color:var(--neg)}
 .fine{font-size:14px;color:var(--muted)}
 .fine li{margin-bottom:6px}
+.package{margin:16px 0;padding:16px;background:var(--soft);border-radius:12px}.package h3{margin:0 0 8px}.package dl{margin:0 0 10px}.package dl div{display:flex;gap:8px;justify-content:space-between;border-bottom:1px solid var(--line);padding:5px 0}.package dd{margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}.package dt{flex:1}.program-floor .rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,105px),1fr))}.program-floor .room{min-width:0}
 </style>
 </head>
 <body>
@@ -152,7 +153,7 @@ tr.total td{font-weight:800}
 
 <header>
   <h1>Should Kingsley move downstairs and rent out the 2nd floor?</h1>
-  <p class="lede">Jeremiah’s Place on the 1st floor is empty. We can rent it out, or move our own staff into it and rent out the 2nd floor instead. Here’s what each choice means.</p>
+  <p class="lede">Compare staying put, moving downstairs, and moving staff to the 3rd-floor suite. Options E and F lease the former Jeremiah’s Place daycare and second-floor offices while keeping space for the Family Center and classes.</p>
   <div class="card answer" id="answer"></div>
   <a class="model-link" id="leaseLink" href="#tryit">Compare renovation costs and lease lengths</a>
 </header>
@@ -164,7 +165,7 @@ tr.total td{font-weight:800}
 </section>
 
 <section>
-  <h2>All four side by side</h2>
+  <h2>Compare all six options</h2>
   <p class="fine" id="cmpNote" style="margin-bottom:14px"></p>
   <div class="card"><div class="bars" id="bars"></div></div>
 </section>
@@ -202,10 +203,12 @@ tr.total td{font-weight:800}
       <div class="ctlgrid">
         <div>
           <div class="grp">Rent we charge</div>
-          <label class="check"><input type="checkbox" id="useList" checked><span>Use our listed prices<small>Turn off to try a lower price per square foot</small></span></label>
+          <label class="check"><input type="checkbox" id="useList" checked><span>Use our listed prices<small>Turn off to enter a uniform annual price per square foot</small></span></label>
           <div class="ctl"><label for="rate">Price per square foot <b id="rateV"></b></label><input type="range" id="rate" min="16" max="24" step="0.5" value="20"></div>
           <div class="grp">Upfront costs</div>
           <div class="ctl"><label for="moveBC">Moving + internet, B and C <b id="moveBCV"></b></label><input type="range" id="moveBC" min="0" max="80000" step="2500" value="35000"></div>
+          <div class="ctl"><label for="moveUp">Third-floor move and technology, E and F <b id="moveUpV"></b></label><input type="range" id="moveUp" min="0" max="150000" step="2500" value="35000"></div>
+          <div class="ctl"><label for="floor2Budget">Second-floor tenant renovations, E and F <b id="floor2BudgetV"></b></label><input type="range" id="floor2Budget" min="0" max="500000" step="1000" value="100000"></div>
           <div class="ctl"><label for="moveD">Moving + internet, D <b id="moveDV"></b></label><input type="range" id="moveD" min="0" max="80000" step="2500" value="40000"></div>
         </div>
         <div>
@@ -213,13 +216,16 @@ tr.total td{font-weight:800}
           <div class="ctl"><label for="lagP">Jeremiah’s Place, 3rd Fl Office <b id="lagPV"></b></label><input type="range" id="lagP" min="0" max="12" step="0.5" value="1.5"></div>
           <div class="ctl"><label for="lag2">2nd‑floor spaces <b id="lag2V"></b></label><input type="range" id="lag2" min="0" max="18" step="0.5" value="3.5"></div>
           <div class="ctl"><label for="lagS">3rd‑floor studios <b id="lagSV"></b></label><input type="range" id="lagS" min="0" max="18" step="0.5" value="4"></div>
-          <div class="grp">Rent out 3rd‑floor studios too?</div>
+          <div class="grp">Rent out 3rd‑floor studios in A–D?</div>
           <label class="check"><input type="checkbox" class="studio" data-i="0"><span>Community Room<small>2,325 sq ft</small></span></label>
           <label class="check"><input type="checkbox" class="studio" data-i="1"><span>Yoga Studio<small>2,525 sq ft</small></span></label>
           <label class="check"><input type="checkbox" class="studio" data-i="2"><span>Pilates / Dance Studio<small>2,125 sq ft</small></span></label>
-          <label class="check"><input type="checkbox" id="igia" checked><span>IGIA keeps renting ($500/mo)<small>Turn off if their short lease ends anyway</small></span></label>
+          <label class="check"><input type="checkbox" id="igia" checked><span>IGIA keeps renting in A, C and D ($500/mo)<small>IGIA and Black Unicorn both leave in E and F.</small></span></label>
         </div>
       </div>
+      <div class="grp">Existing office leases</div>
+      <label class="check"><input type="checkbox" id="officeOverlap"><span>Reserve Esther’s 120 sq ft inside the proposed second-floor office package<small>Reduces the offer by 120 sq ft at the modeled office rate. Esther’s $350 per month continues either way. Turn on if the floor plan places her office inside the package.</small></span></label>
+      <label class="check"><input type="checkbox" id="elrc"><span>Include ELRC as a separate continuing office lease ($600/month)<small>Budget figure. Use only if the lease continues in a separate room outside the offered spaces.</small></span></label>
       <button class="reset" id="reset">Go back to the starting numbers</button>
     </div>
   </details>
@@ -229,15 +235,15 @@ tr.total td{font-weight:800}
     <div class="inner">
       <div class="tablewrap"><table id="tbl"></table></div>
       <ul class="fine" style="margin-top:16px;padding-left:18px">
-        <li>The building comparison starts today. It subtracts initial vacancy, first-floor renovations and moving costs once. Rents stay flat over the selected period.</li>
+        <li>The comparison starts at the modeled June 1, 2027 handover. Initial vacancy, renovation allowances and moving costs are deducted once. Rents stay flat over the selected period.</li>
         <li>The first-floor lease calculation starts when the tenant begins paying rent. It uses only rent from Jeremiah’s Place. Both calculations exclude operating expenses, financing and inflation.</li>
-        <li>The Seminar Room stays with Kingsley in every option. Esther Mattes’ office ($350/mo) doesn’t change and is left out.</li>
+        <li>The 835 sq ft Seminar Room stays with Kingsley in all six options. In E and F it houses the Family Center / NEC public lab. Shared studios and storage are outside the dedicated-space figures.</li>
         <li>Private Offices A &amp; B no longer exist as separate rentals; they’re part of the 2nd Fl Office Suite, so they aren’t counted on their own.</li>
         <li>The 632 sq ft corridor between Suites 206 and 212 isn’t counted in any option; it only becomes usable if one party holds both suites.</li>
         <li>In C and D, Kingsley keeps the Lounge inside Suite 212 while a renter takes the DIC, which needs a separate entry or wall.</li>
-        <li>The tracker lists the 3rd Fl Office as opening end of June 2027. Every option counts its rent in year 1.</li>
+        <li>The June 1, 2027 handover is a planning assumption. A, B and C offer the third-floor suite to a tenant. D, E and F use it for Kingsley staff.</li>
         <li>The Habitat storefront uses the area and rent from Kingsley’s budget lease schedule. Price and vacancy sliders apply to spaces seeking renters.</li>
-        <li>Other space figures come from the KA Space Leasing Tracker 2026 and the 2025 floor plans (tracker square footage used).</li>
+        <li>Room areas and asking rents follow the 2026 leasing tracker, the Kingsley 2.0 proposal and the Ascender floor packages. Both new leases in E and F are prospects. Current leases are modeled at flat rent, subject to renewal. Leased square footage excludes the optional ELRC office pending confirmation of its size. The $100,000 second-floor allowance and $35,000 third-floor move are adjustable planning figures.</li>
       </ul>
     </div>
   </details>
@@ -253,24 +259,34 @@ const SP={
   LNG:{n:"Lounge",sf:316,list:7800,g:"2"},
   SEM:{n:"Seminar",sf:835,list:20040,g:"2"},
   UNI:{n:"Black Unicorn",sf:727,list:17496,g:"2"},
-  IGIA:{n:"IGIA",sf:397,list:6000,g:"X"},
+  IGIA:{n:"IGIA",sf:397,list:9600,g:"2"},
+  HALF:{n:"Half office suite",sf:1645,list:39480,g:"2"},
   O3:{n:"3rd Fl Office",sf:1632,list:39168,g:"P"}
 };
 const HABITAT_ANNUAL_RENT=SP.HAB.monthlyRent*12;
+const FIXED={habitat:SP.HAB.monthlyRent,therapy:589.92,esther:350,elrc:600};
 const STUDIOS=[{n:"Community Room",sf:2325,list:55800},{n:"Yoga",sf:2525,list:60600},{n:"Pilates",sf:2125,list:51000}];
 const OPT={
   A:{name:"Stay put",what:"Staff stay on the 2nd floor. We rent Jeremiah’s Place to one of the daycares already looking at it.",lease:["JP","UNI","O3"],keep:["DIC","OFF","LNG","SEM"],igia:true,move:"none",
      moveTxt:["No move","Nothing changes for staff"],risk:["Low","Two daycares are already reviewing leases for JP"]},
   B:{name:"Move to JP + Suite 206",what:"Staff move into Jeremiah’s Place and the Unicorn/IGIA rooms. We rent out the whole DIC side and Office Suite.",lease:["DIC","OFF","LNG","O3"],keep:["JP","UNI","IGIA","SEM"],igia:false,move:"BC",
-     moveTxt:["One move","Staff on 1st and 2nd floors"],risk:["Medium","No renters lined up yet for the 2nd floor"]},
+     moveTxt:["One move","Staff on 1st and 2nd floors"],risk:["Medium","Second-floor interest still needs a signed lease"]},
   C:{name:"Move to JP + Unicorn",what:"Staff move into Jeremiah’s Place and the Unicorn room. IGIA stays. We rent out the DIC and Office Suite.",lease:["DIC","OFF","O3"],keep:["JP","UNI","LNG","SEM"],igia:true,move:"BC",
-     moveTxt:["One move","Staff on 1st and 2nd floors"],risk:["Medium","No renters lined up yet for the 2nd floor"]},
+     moveTxt:["One move","Staff on 1st and 2nd floors"],risk:["Medium","Second-floor interest still needs a signed lease"]},
   D:{name:"Split: 1st + 3rd floor",what:"Staff split between Jeremiah’s Place and the 3rd Fl Office. We rent out most of the 2nd floor.",lease:["DIC","OFF","UNI"],keep:["JP","O3","LNG","SEM"],igia:true,move:"D",
-     moveTxt:["Split move","Staff spread over 3 floors"],risk:["Medium","No 2nd‑floor renters yet, and costs the most to move"]}
+     moveTxt:["Split move","Staff spread over 3 floors"],risk:["Medium","A second-floor lease and separate staff locations"]},
+  E:{name:"Third floor · full office package",what:"Kingsley staff move into the former ECS suite. A daycare leases the first-floor suite and a second tenant leases the 7,500 sq ft second-floor package. The Family Center and NEC public lab use the Seminar Room.",lease:["JP","OFF","DIC","LNG","UNI","IGIA"],keep:["O3","SEM"],move:"up",
+     moveTxt:["One staff move","1,632 sq ft on the 3rd floor"],risk:["Medium","Two new leases and a shared program schedule"]},
+  F:{name:"Third floor · keep Family Center offices",what:"Kingsley staff move into the former ECS suite and offer the same first-floor daycare. The Family Center keeps half of the second-floor office suite, the lounge and the Seminar Room. A second tenant leases the remaining package.",lease:["JP","HALF","DIC","UNI","IGIA"],keep:["O3","SEM","HALF","LNG"],move:"up",
+     moveTxt:["One staff move","Family Center retains offices on the 2nd floor"],risk:["Medium","Two new leases and a workable division of the office suite"]}
 };
 const FLOORS=[["3",["O3","STUDIOS"]],["2",["DIC","LNG","SEM","UNI","IGIA","OFF"]],["1",["JP","HAB"]]];
-const DEF={useList:true,rate:20,base:15000,sameBudget:true,staffBudget:15000,moveBC:35000,moveD:40000,lagP:1.5,lag2:3.5,lagS:4,igia:true,studios:[false,false,false],h:3,sel:"B"};
+const DEF={useList:true,rate:20,base:15000,sameBudget:true,staffBudget:15000,moveBC:35000,moveD:40000,moveUp:35000,floor2Budget:100000,officeOverlap:false,elrc:false,lagP:1.5,lag2:3.5,lagS:4,igia:true,studios:[false,false,false],h:3,sel:"B"};
 let st=JSON.parse(JSON.stringify(DEF));
+const query=new URLSearchParams(location.search);
+if(Object.hasOwn(OPT,query.get("scenario")))st.sel=query.get("scenario");
+const requestedYears=Number(query.get("years"));
+if(Number.isInteger(requestedYears)&&requestedYears>=3&&requestedYears<=20)st.h=requestedYears;
 const $=id=>document.getElementById(id);
 const money=v=>(v<0?"−":"")+"$"+Math.abs(Math.round(v)).toLocaleString("en-US");
 const dollarsAndCents=new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"});
@@ -278,16 +294,31 @@ const k=v=>(v<0?"−":"")+"$"+Math.round(Math.abs(v)/1000).toLocaleString("en-US
 
 function rent(id,s){const p=SP[id];return s.useList?p.list:p.sf*s.rate}
 function calc(key,s){
-  const o=OPT[key];let steady=HABITAT_ANNUAL_RENT,vac=0;
-  o.lease.forEach(id=>{const r=rent(id,s);steady+=r;vac+=r*(SP[id].g==="P"?s.lagP:s.lag2)/12});
-  steady+=(o.igia&&s.igia)?6000:0;
-  let studSF=0;
-  STUDIOS.forEach((x,i)=>{if(s.studios[i]){const r=s.useList?x.list:x.sf*s.rate;steady+=r;vac+=r*s.lagS/12;studSF+=x.sf}});
-  const renovation=(key==="A"||s.sameBudget)?s.base:s.staffBudget;
-  const moving=o.move==="BC"?s.moveBC:o.move==="D"?s.moveD:0;
-  const capex=renovation+moving;
-  return{steady,vac,renovation,moving,capex,net:steady*s.h-vac-capex,keepSF:o.keep.reduce((a,id)=>a+SP[id].sf,0),studSF,
-    leasedSF:SP.HAB.sf+o.lease.reduce((a,id)=>a+SP[id].sf,0)+studSF};
+  const o=OPT[key], upstairs=o.move==="up";
+  const reserve=s.officeOverlap && (o.lease.includes("OFF")||o.lease.includes("HALF")) ? 120 : 0;
+  let secondSF=-reserve, secondAnnual=-reserve*rent("OFF",s)/SP.OFF.sf, otherSF=0, otherAnnual=0;
+  for(const id of o.lease){
+    if(SP[id].g==="2"){secondSF+=SP[id].sf;secondAnnual+=rent(id,s);}
+    else{otherSF+=SP[id].sf;otherAnnual+=rent(id,s);}
+  }
+  const commonAnnual=12*(FIXED.habitat+FIXED.therapy+FIXED.esther+(s.elrc?FIXED.elrc:0));
+  const legacyIGIA=o.igia&&s.igia;
+  let studSF=0, studioAnnual=0;
+  if(!upstairs){
+    STUDIOS.forEach((room,i)=>{
+      if(s.studios[i]){studSF+=room.sf;studioAnnual+=s.useList?room.list:room.sf*s.rate;}
+    });
+  }
+  const steady=commonAnnual+(legacyIGIA?6000:0)+otherAnnual+secondAnnual+studioAnnual;
+  const vac=(s.lagP*otherAnnual+s.lag2*secondAnnual+s.lagS*studioAnnual)/12;
+  const renovation=o.lease.includes("JP")||s.sameBudget?s.base:s.staffBudget;
+  const secondRenovation=upstairs?s.floor2Budget:0;
+  const moving=upstairs?s.moveUp:o.move==="BC"?s.moveBC:o.move==="D"?s.moveD:0;
+  const capex=renovation+secondRenovation+moving;
+  const keepSF=o.keep.reduce((sum,id)=>sum+SP[id].sf,0);
+  // ELRC has a budgeted rent. Its room area and boundaries are unconfirmed.
+  const leasedSF=SP.HAB.sf+363+120+otherSF+secondSF+studSF+(legacyIGIA?SP.IGIA.sf:0);
+  return {steady,vac,commonAnnual,secondAnnual,secondSF,otherAnnual,renovation,secondRenovation,moving,capex,net:steady*s.h-vac-capex,keepSF,studSF,leasedSF};
 }
 function secondFloorThreshold(key,s){
   const fullMonths=s.h*12;
@@ -309,7 +340,51 @@ function leaseRecovery(s){
 function chip(d){if(Math.abs(d)<500)return `<span class="chip zero">Same as staying put</span>`;
   return `<span class="chip ${d>0?"pos":"neg"}">${d>0?"▲ "+k(d)+" more":"▼ "+k(-d)+" less"} than staying put</span>`}
 
+function tile(name,description,cls,area){
+  return `<div class="room ${cls}" style="--g:${Math.max(area||0,500)}"><b>${name}</b><span>${description}</span></div>`;
+}
+
+function upstairsBuilding(key){
+  const f=key==="F";
+  const floor=(number,rooms)=>`<div class="floor program-floor"><div class="fl">${number}</div><div class="rooms">${rooms.join("")}</div></div>`;
+  const area=id=>SP[id].sf.toLocaleString("en-US")+" sq ft";
+  const second=[
+    tile("Seminar",`${area("SEM")} · Family Center / NEC lab`,"we"),
+    tile("Digital Innovation Center",`${area("DIC")} · offered`,"rent"),
+    tile("Former Unicorn office",`${area("UNI")} · offered`,"rent"),
+    tile("Former IGIA office",`${area("IGIA")} · offered`,"rent"),
+    tile("Lounge",`${area("LNG")} · ${f?"Family Center programs":"offered"}`,f?"we":"rent")
+  ];
+  if(f)second.push(tile("Half office suite",`${area("HALF")} · Family Center`,"we"));
+  const offices=f?"HALF":"OFF";
+  second.push(tile(f?"Other half office suite":"Office suite",`${(SP[offices].sf-(st.officeOverlap?120:0)).toLocaleString("en-US")} sq ft · offered`,"rent"));
+  if(st.officeOverlap)second.push(tile("Esther’s office","120 sq ft · continuing lease","rent"));
+  return `<div class="bldg">${floor("3",[
+    tile("Former ECS suite",`${area("O3")} · Kingsley staff`,"we"),
+    tile("Pilates","Classes, DIC and Teen L.E.A.D.","we"),
+    tile("Yoga","Shared classes and overflow","we"),tile("Community Room","Shared programs and meetings","we")
+  ])}${floor("2",second)}${floor("1",[
+    tile("Former Jeremiah’s Place",`${area("JP")} · proposed daycare`,"rent"),
+    tile("Habitat for Humanity",`${area("HAB")} · continuing storefront`,"rent"),
+    tile("Physical therapy","363 sq ft · renewal assumed","rent")
+  ])}</div><div class="key"><span><i style="background:var(--we)"></i>Kingsley staff or programs</span><span><i style="background:var(--rent)"></i>Existing or proposed lease</span></div>`;
+}
+
+function packageHTML(r){
+  const fmt=dollarsAndCents.format;
+  const line=(label,value)=>`<div><dt>${label}</dt><dd>${value}</dd></div>`;
+  return `<section class="package"><h3>Monthly rent once both floors are leased</h3><dl>
+    ${line("First-floor daycare · 3,500 sq ft",fmt(r.otherAnnual/12))}
+    ${line("Second-floor package · "+r.secondSF.toLocaleString("en-US")+" sq ft",fmt(r.secondAnnual/12))}
+    ${line("<strong>Two proposed leases</strong>","<strong>"+fmt((r.secondAnnual+r.otherAnnual)/12)+"</strong>")}
+    ${line("Continuing rents",fmt(r.commonAnnual/12))}
+    ${line("<strong>Total monthly rent</strong>","<strong>"+fmt(r.steady/12)+"</strong>")}
+    </dl><p class="fine">The two new leases bring in ${money(r.otherAnnual+r.secondAnnual)} per year at the selected rates, before vacancy, renovations, moving and operating costs. The former Unicorn and IGIA rooms are included once in the second-floor package.</p>
+    <p class="fine">Reserve Pilates for classes, including Teen L.E.A.D. and DIC activities from 4–6 p.m. Use Yoga and the Community Room for shared programs and meetings. The model assigns no exclusive studio lease income to this layout.</p></section>`;
+}
+
 function buildingHTML(key){
+  if(OPT[key].move==="up")return upstairsBuilding(key);
   const o=OPT[key];
   return `<div class="bldg">`+FLOORS.map(([f,ids])=>`<div class="floor"><div class="fl">${f}</div><div class="rooms">`+ids.map(id=>{
     if(id==="STUDIOS"){
@@ -321,7 +396,7 @@ function buildingHTML(key){
     else if(id==="IGIA"){if(!o.igia){cls="we";lab="We use"}else if(st.igia){cls="rent";lab="Rented"}else{cls="empty";lab="Empty"}}
     else if(o.lease.includes(id)){cls="rent";lab="Rented"}else{cls="we";lab="We use"}
     return `<div class="room ${cls}" style="--g:${Math.max(SP[id].sf,500)}"><b>${SP[id].n}</b><span>${lab}</span></div>`;
-  }).join("")+`</div></div>`).join("")+`</div>
+  }).join("")+(f==="1"?tile("Physical therapy","Renewal assumed","rent",363):"")+`</div></div>`).join("")+`</div>
   <div class="key"><span><i style="background:var(--we)"></i>Kingsley uses it</span><span><i style="background:var(--rent)"></i>Renter pays us</span></div>`;
 }
 
@@ -332,7 +407,7 @@ function render(){
 
   // answer
   const best=keys.slice().sort((a,b)=>R[b].net-R[a].net)[0];
-  const bestMove=["B","C","D"].reduce((a,b)=>R[a].net>=R[b].net?a:b);
+  const bestMove=keys.filter(x=>x!=="A").reduce((a,b)=>R[a].net>=R[b].net?a:b);
   const gain=R[bestMove].net-R.A.net;
   const threshold=secondFloorThreshold(bestMove,st);
   let vacancyNote;
@@ -340,10 +415,10 @@ function render(){
   else if(threshold===0)vacancyNote=`Even with immediate second-floor occupancy, option ${bestMove} does not earn more than A at these costs and rents.`;
   else vacancyNote=`Option ${bestMove} breaks even with A at about ${Number(threshold.toFixed(1))} months of second-floor vacancy.`;
   const headline=gain>0
-    ? `Moving downstairs (option ${bestMove}) could bring in about ${k(gain)} more over ${st.h} years than staying put.`
+    ? `Moving ${OPT[bestMove].move==="up"?"to the third-floor suite":OPT[bestMove].move==="D"?"to a split-floor layout":"downstairs"} (option ${bestMove}) could bring in about ${k(gain)} more over ${st.h} years than staying put.`
     : gain<0 ? `Staying put could bring in about ${k(-gain)} more than the best move (option ${bestMove}) over ${st.h} years.`
     : `Staying put and option ${bestMove} have the same ${st.h}-year total.`;
-  $("answer").innerHTML=`<div class="big">${headline}</div><p class="but">${vacancyNote} Jeremiah’s Place already has two daycares interested. The 2nd floor has none yet.</p>`;
+  $("answer").innerHTML=`<div class="big">${headline}</div><p class="but">${vacancyNote} Daycare prospects have reviewed the first-floor space. The second-floor package has been proposed to Ascender. Both asking rents depend on signed leases.</p>`;
   $("answer").style.borderLeftColor=`var(--${best})`;
 
   // pick buttons
@@ -353,7 +428,7 @@ function render(){
   // detail
   const o=OPT[st.sel],r=R[st.sel],d=r.net-R.A.net;
   const pct=Math.round(r.keepSF/7211*100);
-  const spaceTxt=pct>=100?"Same room as today":pct>=85?"A little less room":"About ¾ of today’s room";
+  const spaceTxt=pct===100?"Same room as today":pct+"% of today’s space";
   const riskCol=o.risk[0]==="Low"?"var(--pos)":"var(--warn)";
   $("detail").style.borderTopColor=`var(--${st.sel})`;
   $("detail").innerHTML=`
@@ -362,11 +437,12 @@ function render(){
       <span class="cap">Money in over ${st.h} years, after fix‑up and moving costs</span></div>
     <div class="facts">
       <div class="fact"><div class="ico">📦</div><div class="t">Moving</div><div class="v">${o.moveTxt[0]}</div><div class="s">${o.moveTxt[1]}</div></div>
-      <div class="fact"><div class="ico">🪑</div><div class="t">Room for staff</div><div class="v">${spaceTxt}</div><div class="s">${r.keepSF.toLocaleString()} of today’s 7,211 sq ft${r.studSF?"; studios rented too":""}</div><div class="meter"><i style="width:${Math.min(pct,100)}%"></i></div></div>
+      <div class="fact"><div class="ico">🪑</div><div class="t">Dedicated space</div><div class="v">${spaceTxt}</div><div class="s">${r.keepSF.toLocaleString()} of today’s 7,211 sq ft${r.studSF?"; studios rented too":""}</div><div class="meter"><i style="width:${Math.min(pct,100)}%"></i></div></div>
       <div class="fact"><div class="ico">${o.risk[0]==="Low"?"🟢":"🟡"}</div><div class="t">Risk</div><div class="v" style="color:${riskCol}">${o.risk[0]}</div><div class="s">${o.risk[1]}</div></div>
     </div>
+    ${o.move==="up"?packageHTML(r):""}
     ${buildingHTML(st.sel)}
-    <p class="fine" style="margin:12px 0 0">Habitat for Humanity rents the ${SP.HAB.sf.toLocaleString("en-US")} sq ft first-floor storefront in all four options. Each total includes ${dollarsAndCents.format(SP.HAB.monthlyRent)} per month. The lease runs through June 2027. After that, the projection assumes Habitat stays at the same rent.</p>`;
+    <p class="fine" style="margin:12px 0 0">Monthly rents carried in all six options are Habitat for Humanity’s ${SP.HAB.sf.toLocaleString("en-US")} sq ft storefront at ${dollarsAndCents.format(FIXED.habitat)}, physical therapy at ${dollarsAndCents.format(FIXED.therapy)}, and Esther’s office at ${money(FIXED.esther)}${st.elrc?", plus the optional ELRC allowance of "+money(FIXED.elrc):""}. These projections assume continued occupancy at the same rates, including physical therapy at handover and Habitat after June 2027. Confirm Esther’s room boundary before offering the office package.</p>`;
 
   // bars
   const min=Math.min(0,...keys.map(x=>R[x].net));
@@ -392,6 +468,8 @@ function render(){
   $("rate").disabled=st.useList;
   $("rateV").textContent=st.useList?"listed (~$24)":"$"+st.rate+" / sq ft";
   $("baseV").textContent=money(st.base);$("moveBCV").textContent=money(st.moveBC);$("moveDV").textContent=money(st.moveD);
+  $("moveUpV").textContent=money(st.moveUp);
+  $("floor2BudgetV").textContent=money(st.floor2Budget);
   $("termV").textContent=st.h+" years";
   $("staffBudgetV").textContent=money(st.staffBudget);
   $("staffBudgetControl").hidden=st.sameBudget;
@@ -401,32 +479,35 @@ function render(){
   const balance=recovery.balance>=0
     ? `${money(recovery.balance)} remains after renovations`
     : `${money(-recovery.balance)} of renovations is still uncovered`;
-  $("recovery").innerHTML=`<strong>First-floor tenant lease (option A)</strong>
+  $("recovery").innerHTML=`<strong>First-floor tenant lease (A, E and F)</strong>
     <p>${payback} Over a ${st.h}-year lease, ${dollarsAndCents.format(recovery.monthlyRecovery)} per month would go toward recovering the work.</p>
     <p>Gross rent over the proposed term is ${money(recovery.termRent)}. At the modeled rate, ${balance}, before operating and financing costs.</p>
-    <p class="fine">The lease term starts with the first paid month. The building totals start today and allow for the initial vacancy.</p>`;
+    <p class="fine">The lease term starts with the first paid month. The building totals start at the modeled handover and allow for the initial vacancy.</p>`;
   ["lagP","lag2","lagS"].forEach(id=>$(id+"V").textContent=st[id]+" months");
 
   // table
   const rows=[
-    ["Rent per year, once full",x=>money(R[x].steady)],
+    ["Rent per year, once full",x=>dollarsAndCents.format(R[x].steady)],
+    ["Continuing base rent included above (per month)",x=>dollarsAndCents.format(R[x].commonAnnual/12)],
     ["Habitat storefront rent included above (per year)",()=>dollarsAndCents.format(HABITAT_ANNUAL_RENT)],
     ["Lost to initial vacancy",x=>money(-R[x].vac)],
     ["First-floor renovations, paid once",x=>money(-R[x].renovation)],
+    ["Second-floor renovations, paid once",x=>money(-R[x].secondRenovation)],
     ["Moving and internet, paid once",x=>money(-R[x].moving)],
     [`Money in, ${st.h} years`,x=>money(R[x].net),"total"],
     [`Habitat rent included in ${st.h}-year total`,()=>dollarsAndCents.format(HABITAT_ANNUAL_RENT*st.h)],
     ["Compared with staying put",x=>{const d=R[x].net-R.A.net;return x==="A"?"—":`<span class="${d>=0?"pos":"neg"}">${d>=0?"+":""}${money(d)}</span>`}],
-    ["Square feet rented out",x=>R[x].leasedSF.toLocaleString()],
-    ["Square feet Kingsley keeps",x=>R[x].keepSF.toLocaleString()]
+    ["Known leased area at full occupancy (sq ft)",x=>R[x].leasedSF.toLocaleString()],
+    ["Dedicated space Kingsley keeps (sq ft)",x=>R[x].keepSF.toLocaleString()]
   ];
   $("tbl").innerHTML=`<thead><tr><th></th>${keys.map(x=>`<th>${x}</th>`).join("")}</tr></thead><tbody>`+
     rows.map(([l,f,c])=>`<tr class="${c||""}"><td>${l}</td>${keys.map(x=>`<td>${f(x)}</td>`).join("")}</tr>`).join("")+"</tbody>";
 }
-const ranges=["rate","base","staffBudget","h","moveBC","moveD","lagP","lag2","lagS"];
+const ranges=["rate","base","staffBudget","h","moveBC","moveD","moveUp","floor2Budget","lagP","lag2","lagS"];
 function sync(){
   $("useList").checked=st.useList;ranges.forEach(id=>$(id).value=st[id]);
   $("sameBudget").checked=st.sameBudget;
+  ["officeOverlap","elrc"].forEach(id=>$(id).checked=st[id]);
   $("igia").checked=st.igia;document.querySelectorAll(".studio").forEach(c=>c.checked=st.studios[+c.dataset.i]);
   render();
 }
@@ -434,6 +515,7 @@ ranges.forEach(id=>$(id).addEventListener("input",e=>{st[id]=+e.target.value;ren
 $("sameBudget").addEventListener("change",e=>{st.sameBudget=e.target.checked;render()});
 $("leaseLink").addEventListener("click",()=>{$("tryit").open=true});
 $("useList").addEventListener("change",e=>{st.useList=e.target.checked;render()});
+["officeOverlap","elrc"].forEach(id=>$(id).addEventListener("change",e=>{st[id]=e.target.checked;render()}));
 $("igia").addEventListener("change",e=>{st.igia=e.target.checked;render()});
 document.querySelectorAll(".studio").forEach(c=>c.addEventListener("change",e=>{st.studios[+c.dataset.i]=e.target.checked;render()}));
 $("reset").addEventListener("click",()=>{const sel=st.sel;st=JSON.parse(JSON.stringify(DEF));st.sel=sel;sync()});
